@@ -18,3 +18,9 @@ __pycache__/
 .idea/
 .vscode/
 project_code.txt
+
+# Local testing artifacts
+backend/fake_resume.pdf
+backend/large_resume.pdf
+backend/sample_resume.txt
+backend/test_cross_user_access.py
