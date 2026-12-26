@@ -18,9 +18,8 @@ def get_supabase() -> Client:
 
 # Test database connection
 def test_database_connection():
-
     try:
-        response = (
+        (
             supabase
             .table("jobs")
             .select("id")
@@ -34,8 +33,9 @@ def test_database_connection():
         }
 
     except Exception as error:
+        print("DATABASE CONNECTION ERROR:", repr(error))
 
         return {
             "connected": False,
-            "message": str(error)
+            "message": "Database connection failed"
         }
