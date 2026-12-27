@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analysis | JobConnectAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">JobConnectAI</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="applications.html">My Applications</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="page-header">
+        <h1>AI Resume Analysis</h1>
+        <p>Upload your resume and let AI help you understand your career strengths.</p>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Upload Your Resume</h2>
+
+        <form id="resumeUploadForm">
+            <div class="form-group">
+                <label for="resumeFile">Choose Resume (PDF or DOCX)</label>
+                <input
+                    type="file"
+                    id="resumeFile"
+                    name="file"
+                    accept=".pdf,.docx"
+                    required
+                >
+                <small>Maximum file size: 7 MB.</small>
+            </div>
+
+            <button type="submit">Upload Resume</button>
+        </form>
+
+        <p id="resumeMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Analyze Your Resume</h2>
+        <p>After uploading your resume, request an AI-powered analysis.</p>
+
+        <button type="button" id="analyzeResumeBtn">
+            Analyze My Resume
+        </button>
+
+        <div id="resumeAnalysisResult" aria-live="polite">
+            <p>Your analysis will appear here.</p>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Resume Access</h2>
+        <p>
+            <a href="#" id="resumeLink" target="_blank"
+               rel="noopener noreferrer" hidden>
+                View Uploaded Resume
+            </a>
+        </p>
+    </section>
+
+    <p><a href="profile.html">← Back to Profile</a></p>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 JobConnectAI. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/resume.js"></script>
+<script src="js/chatbot.js"></script>
+
+</body>
+</html>

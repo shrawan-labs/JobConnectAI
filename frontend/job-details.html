@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | JobConnectAI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">JobConnectAI</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="applications.html">My Applications</a>
+            <a href="profile.html">Profile</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="page-header">
+        <h1>Job Details</h1>
+        <p>Review the opportunity and submit your application.</p>
+    </section>
+
+    <section id="jobDetails" aria-live="polite">
+        <p>Loading job details...</p>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Apply for this Job</h2>
+
+        <form id="applyForm">
+            <input type="hidden" name="job_id" id="job_id">
+
+            <div class="form-group">
+                <label for="cover_letter">Cover Letter (Optional)</label>
+                <textarea
+                    id="cover_letter"
+                    name="cover_letter"
+                    rows="6"
+                    placeholder="Introduce yourself and explain why you are suitable for this role..."
+                ></textarea>
+            </div>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <p id="applicationMessage" aria-live="polite"></p>
+    </section>
+
+    <p><a href="jobs.html">← Back to Jobs</a></p>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 JobConnectAI. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/applications.js"></script>
+<script src="js/chatbot.js"></script>
+
+<script>
+    const jobId = new URLSearchParams(window.location.search).get("id");
+    const jobIdField = document.getElementById("job_id");
+
+    if (jobIdField && jobId) {
+        jobIdField.value = jobId;
+    }
+</script>
+
+</body>
+</html>

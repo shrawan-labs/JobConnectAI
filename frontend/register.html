@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | JobConnectAI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<main class="auth-page">
+
+    <div class="auth-wrapper">
+
+        <div class="auth-brand">
+            <a href="index.html">JobConnectAI</a>
+            <p>Build your future with AI-powered career tools.</p>
+        </div>
+
+        <section class="auth-card">
+
+            <h1>Create Your Account</h1>
+
+            <p class="auth-subtitle">
+                Join JobConnectAI and discover new opportunities.
+            </p>
+
+            <!-- Account Type Selector -->
+            <div class="form-group">
+                <label for="accountType">Register As</label>
+
+                <select id="accountType">
+                    <option value="candidate">Candidate</option>
+                    <option value="recruiter">Recruiter</option>
+                </select>
+            </div>
+
+            <!-- Candidate Registration Form -->
+            <form id="registerForm">
+
+                <h2>Candidate Registration</h2>
+
+                <div class="form-group">
+                    <label for="candidateName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="candidateName"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="candidateEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="candidateEmail"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="candidatePhone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="candidatePhone"
+                        name="phone_number"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="candidatePassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="candidatePassword"
+                        name="password"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="candidateConfirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="candidateConfirmPassword"
+                        placeholder="Re-enter your password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Create Candidate Account
+                </button>
+
+            </form>
+
+            <!-- Recruiter Registration Form -->
+            <form id="recruiterRegisterForm" hidden>
+
+                <h2>Recruiter Registration</h2>
+
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+
+                    <input
+                        type="text"
+                        id="companyName"
+                        name="company_name"
+                        placeholder="Enter your company name"
+                        required
+                        disabled
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="recruiterEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="recruiterEmail"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                        disabled
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="recruiterPhone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="recruiterPhone"
+                        name="phone_number"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                        disabled
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="recruiterPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="recruiterPassword"
+                        name="password"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                        disabled
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="recruiterConfirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="recruiterConfirmPassword"
+                        placeholder="Re-enter your password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                        disabled
+                    >
+                </div>
+
+                <button type="submit">
+                    Create Recruiter Account
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+
+            <p class="auth-footer">
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 JobConnectAI. All rights reserved.</p>
+</footer>
+
+<!-- Load JavaScript -->
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chatbot.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const accountType = document.getElementById("accountType");
+
+    const candidateForm = document.getElementById("registerForm");
+
+    const recruiterForm = document.getElementById(
+        "recruiterRegisterForm"
+    );
+
+    const candidatePassword = document.getElementById(
+        "candidatePassword"
+    );
+
+    const candidateConfirm = document.getElementById(
+        "candidateConfirmPassword"
+    );
+
+    const recruiterPassword = document.getElementById(
+        "recruiterPassword"
+    );
+
+    const recruiterConfirm = document.getElementById(
+        "recruiterConfirmPassword"
+    );
+
+    // Switch between candidate and recruiter forms
+    function updateRegistrationForm() {
+
+        const isRecruiter = accountType.value === "recruiter";
+
+        candidateForm.hidden = isRecruiter;
+        recruiterForm.hidden = !isRecruiter;
+
+        candidateForm.style.display = isRecruiter ? "none" : "block";
+        recruiterForm.style.display = isRecruiter ? "block" : "none";
+
+        candidateForm.querySelectorAll("input").forEach(input => {
+            input.disabled = isRecruiter;
+        });
+
+        recruiterForm.querySelectorAll("input").forEach(input => {
+            input.disabled = !isRecruiter;
+        });
+    }
+
+    accountType.addEventListener(
+        "change",
+        updateRegistrationForm
+    );
+
+    // Candidate password confirmation
+    candidateForm.addEventListener("submit", function (event) {
+
+        if (candidatePassword.value !== candidateConfirm.value) {
+            event.preventDefault();
+            alert("Candidate passwords do not match.");
+        }
+
+    });
+
+    // Recruiter password confirmation
+    recruiterForm.addEventListener("submit", function (event) {
+
+        if (recruiterPassword.value !== recruiterConfirm.value) {
+            event.preventDefault();
+            alert("Recruiter passwords do not match.");
+        }
+
+    });
+
+    // Set correct form on initial page load
+    updateRegistrationForm();
+
+});
+</script>
+
+</body>
+</html>

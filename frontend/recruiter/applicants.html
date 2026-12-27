@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applicants | JobConnectAI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <a href="../index.html" class="logo">JobConnectAI</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="post-job.html">Post a Job</a>
+            <a href="applicants.html">Applicants</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="page-header">
+        <h1>Manage Applicants</h1>
+        <p>Review candidate applications and manage their status.</p>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Received Applications</h2>
+
+        <div id="applicantsContainer" aria-live="polite">
+            <p>Loading applicants...</p>
+        </div>
+    </section>
+
+    <section class="dashboard-actions">
+        <a href="dashboard.html" class="btn">Back to Dashboard</a>
+        <a href="post-job.html" class="btn">Post Another Job</a>
+    </section>
+
+    <button type="button" id="logoutBtn">Logout</button>
+    <p id="applicantMessage" aria-live="polite"></p>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 JobConnectAI. All rights reserved.</p>
+</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/applications.js"></script>
+<script src="../js/chatbot.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+        api.logout();
+    });
+});
+</script>
+
+</body>
+</html>
