@@ -50,3 +50,5 @@ openai
 google-genai
 pypdf
 python-docx
+
+email-validator
