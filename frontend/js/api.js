@@ -5,7 +5,11 @@
    File: frontend/js/api.js
 ========================================== */
 
-const API_BASE_URL = "https://jobconnectai-seven.vercel.app";
+const API_BASE_URL =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "https://jobconnectai-seven.vercel.app"
+        : "";
 
 const api = {
 
