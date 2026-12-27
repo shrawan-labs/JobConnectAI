@@ -78,8 +78,15 @@ const api = {
             headers["Content-Type"] = "application/json";
         }
 
+        // Normalize jobs endpoint to prevent
+        // FastAPI trailing-slash redirects
+        const normalizedEndpoint = endpoint.replace(
+            /^\/api\/v1\/jobs(?=\?|$)/,
+            "/api/v1/jobs/"
+        );
+
         const response = await fetch(
-            `${API_BASE_URL}${endpoint}`,
+            `${API_BASE_URL}${normalizedEndpoint}`,
             {
                 ...options,
                 headers
